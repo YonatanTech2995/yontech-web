@@ -11,6 +11,44 @@ h1 {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
+@media (max-width: 768px) {
+    @media (max-width: 768px) {
+        header {
+            height: auto;
+            /* Permite que crezca según su contenido en móvil */
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo img {
+            height: 55px;
+            /* Logo más compacto en celular */
+            width: auto;
+        }
+
+        .titulo {
+            font-size: 1.3rem;
+            /* Evita que el título ocupe demasiado ancho */
+            text-align: center;
+        }
+
+        .listanavegacion {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .bannerPrincipal {
+            margin-top: 135px;
+            /* Ajusta este valor si el header móvil es más alto o más bajo */
+        }
+    }
+}
+
 header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;

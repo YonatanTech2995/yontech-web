@@ -1,9 +1,9 @@
 /**
  * ============================================================================
- * app.js — Controlador Principal del Juego "LeoConAlegría" (para Melani)
+ * app.js — Controlador Principal del Juego "LeoConAlegría" (para ${this._childName()})
  * ----------------------------------------------------------------------------
  * Coordina:
- *   - Saludo inicial personalizado para Melani con reconocimiento de voz único.
+ *   - Saludo inicial personalizado para ${this._childName()} con reconocimiento de voz único.
  *   - Navegación entre pantallas y mapa de 11 niveles secuenciales.
  *   - Fase A: Lección interactiva con resaltado sincronizado de sílabas.
  *   - Fase B: 3 Minijuegos aleatorios (sin micrófono):
@@ -57,6 +57,13 @@ class LeoConAlegriaApp {
     this.homeMascot = document.getElementById("home-mascot");
     this.btnHomeMic = document.getElementById("btn-home-mic");
     this.homeMicStatus = document.getElementById("home-mic-status");
+    this.homeTitle = document.getElementById("home-title");
+    this.childNameInput = document.getElementById("child-name-input");
+    this.btnSaveName = document.getElementById("btn-save-name");
+    this.btnUploadProgressHome = document.getElementById("btn-upload-progress-home");
+    this.progressFileInput = document.getElementById("progress-file-input");
+    this.mapTitle = document.getElementById("map-title");
+    this.progressTitle = document.getElementById("progress-title");
 
     // Mapa
     this.levelsGrid = document.getElementById("levels-grid");
@@ -92,6 +99,8 @@ class LeoConAlegriaApp {
     this.btnParentPanel = document.getElementById("btn-parent-panel");
     this.btnCloseProgress = document.getElementById("btn-close-progress");
     this.btnResetProgress = document.getElementById("btn-reset-progress");
+    this.btnDownloadProgress = document.getElementById("btn-download-progress");
+    this.btnUploadProgressPanel = document.getElementById("btn-upload-progress-panel");
     this.progressSummary = document.getElementById("progress-summary");
     this.progressDetails = document.getElementById("progress-details");
 
@@ -126,7 +135,7 @@ class LeoConAlegriaApp {
       this.audio.speak(this.prompts.welcome);
     });
 
-    // Único micrófono del juego: Melani dice su nombre al inicio
+    // Único micrófono del juego: ${this._childName()} dice su nombre al inicio
     this.btnHomeMic.addEventListener("click", () => this._handleHomeMic());
 
     // Mapa
@@ -204,9 +213,10 @@ class LeoConAlegriaApp {
     });
 
     this.btnResetProgress.addEventListener("click", () => {
+      const name = this._childName("el estudiante");
       if (
         window.confirm(
-          "¿Seguro que deseas reiniciar todo el progreso de Melani?"
+          `¿Seguro que deseas reiniciar todo el progreso de ${name}?`
         )
       ) {
         this.ai.resetAllProgress();
@@ -214,16 +224,111 @@ class LeoConAlegriaApp {
         this._renderProgressPanel();
       }
     });
+
+    if (this.btnSaveName && this.childNameInput) {
+      const saveTypedName = () => {
+        const val = this.childNameInput.value.trim();
+        if (!val) return;
+        this.ai.setChildName(val);
+        this._syncNameUI();
+        this.audio.playSuccess();
+        this.audio.speak(`¡Hola ${val}! Qué alegría verte. Toca jugar para empezar.`);
+      };
+      this.btnSaveName.addEventListener("click", saveTypedName);
+      this.childNameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") saveTypedName();
+      });
+    }
+
+    if (this.btnDownloadProgress) {
+      this.btnDownloadProgress.addEventListener("click", () => this._downloadProgressFile());
+    }
+    if (this.btnUploadProgressHome && this.progressFileInput) {
+      this.btnUploadProgressHome.addEventListener("click", () => this.progressFileInput.click());
+    }
+    if (this.btnUploadProgressPanel && this.progressFileInput) {
+      this.btnUploadProgressPanel.addEventListener("click", () => this.progressFileInput.click());
+    }
+    if (this.progressFileInput) {
+      this.progressFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) this._handleFileUpload(file);
+        e.target.value = "";
+      });
+    }
+
+    this._syncNameUI();
+  }
+
+  _childName(fallback = "campeón") {
+    return this.ai.getChildName() || fallback;
+  }
+
+  _commaName() {
+    const n = this.ai.getChildName();
+    return n ? `, ${n}` : "";
+  }
+
+  _syncNameUI() {
+    const name = this.ai.getChildName();
+    if (this.childNameInput && name) {
+      this.childNameInput.value = name;
+    }
+    if (this.homeTitle) {
+      this.homeTitle.textContent = name ? `¡Hola, ${name}!` : "¡Hola! ¿Cómo te llamas?";
+    }
+    if (this.mapTitle) {
+      this.mapTitle.textContent = name ? `Elige un nivel, ${name}` : "Elige un nivel";
+    }
+    if (this.progressTitle) {
+      this.progressTitle.textContent = name ? `Progreso de ${name}` : "Progreso del estudiante";
+    }
+  }
+
+  _downloadProgressFile() {
+    const json = this.ai.exportProgress();
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const slug = (this.ai.getChildName() || "estudiante")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/gi, "-");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `progreso-leo-con-alegria-${slug}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  _handleFileUpload(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        this.ai.importProgress(String(reader.result || ""));
+        this._syncNameUI();
+        this._updateStarsDisplay();
+        if (this.progressSummary) this._renderProgressPanel();
+        this.audio.playSuccess();
+        const name = this._childName("");
+        this.homeMicStatus.innerHTML = name
+          ? `¡Progreso cargado! Bienvenido de nuevo, <strong>${name}</strong>.`
+          : "¡Progreso cargado correctamente! Toca Jugar para continuar.";
+      } catch (_) {
+        window.alert("No se pudo leer el archivo de progreso. Verifica que sea un archivo .json válido.");
+      }
+    };
+    reader.readAsText(file);
   }
 
   /**
    * Maneja el único uso del micrófono en la pantalla de inicio para que
-   * Melani diga su nombre.
+   * ${this._childName()} diga su nombre.
    */
   _handleHomeMic() {
     if (!this.audio.isSpeechRecognitionSupported()) {
       this.homeMicStatus.textContent =
-        "Tu navegador no tiene micrófono. ¡Toca Jugar para empezar!";
+        "Tu navegador no tiene micrófono. ¡Escribe tu nombre o toca Jugar!";
       return;
     }
 
@@ -231,29 +336,33 @@ class LeoConAlegriaApp {
     this.audio.listen({
       onStart: () => {
         this.btnHomeMic.classList.add("listening");
-        this.homeMicStatus.textContent = "Escuchando... ¡Di tu nombre, Melani!";
+        this.homeMicStatus.textContent = "Escuchando... ¡Di tu nombre!";
       },
       onResult: (alternatives) => {
         this.btnHomeMic.classList.remove("listening");
-        const matched = this.audio.comparePhoneticMatch(
-          alternatives,
-          "melani",
-          ["melani", "melany", "melanie", "soy melani", "hola soy melani", "mela"]
-        );
+        const raw = (alternatives && alternatives[0] ? alternatives[0] : "").trim();
+        const cleaned = raw
+          .replace(/^(hola|soy|me llamo|mi nombre es)\s+/i, "")
+          .trim();
+        const finalName = cleaned
+          ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1)
+          : "";
 
-        if (matched) {
+        if (finalName) {
+          this.ai.setChildName(finalName);
+          this._syncNameUI();
           this.audio.playSuccess();
-          this.homeMicStatus.innerHTML = "¡Hola, <strong>Melani</strong>! 🌟 Qué alegría escucharte.";
-          this.audio.speak("¡Hola Melani! Qué linda voz tienes. Toca jugar para empezar.");
+          this.homeMicStatus.innerHTML = `¡Hola, <strong>${finalName}</strong>! Listo para aprender.`;
+          this.audio.speak(`¡Hola ${finalName}! Listo para empezar. Toca jugar.`);
         } else {
           this.audio.playGentleError();
-          this.homeMicStatus.textContent = `Escuché "${alternatives[0]}". Intenta decir "Melani" o toca Jugar.`;
+          this.homeMicStatus.textContent = "No pude entender tu nombre. Escríbelo arriba o toca Jugar.";
         }
       },
       onError: () => {
         this.btnHomeMic.classList.remove("listening");
         this.homeMicStatus.textContent =
-          "No pude escucharte. ¡Toca el botón verde Jugar para empezar!";
+          "No pude escucharte. ¡Escribe tu nombre arriba o toca Jugar!";
       },
       onEnd: () => {
         this.btnHomeMic.classList.remove("listening");
@@ -433,32 +542,41 @@ class LeoConAlegriaApp {
   startMinigameSession() {
     if (!this.activeLevel) return;
 
-    // 10 juegos diferentes sin repetir en TODOS los niveles
-    const allTenGames = [
-      "puzzle_start",
-      "puzzle_middle",
-      "type_keyboard",
-      "draw_upper",
-      "draw_lower",
-      "catch_bubble",
-      "mini_wordsearch",
-      "hidden_find",
-      "cards_build",
-      "odd_one_out",
-    ];
+    if (this.activeLevel.gameMode === "rhyme") {
+      this.gameRounds = this.activeLevel.items.map((item) => ({
+        item,
+        type: "rhyme",
+      }));
+    } else if (this.activeLevel.gameMode === "memory") {
+      this.gameRounds = [{ item: this.activeLevel.items[0], type: "memory" }];
+    } else {
+      // 10 juegos diferentes sin repetir en TODOS los niveles
+      const allTenGames = [
+        "puzzle_start",
+        "puzzle_middle",
+        "type_keyboard",
+        "draw_upper",
+        "draw_lower",
+        "catch_bubble",
+        "mini_wordsearch",
+        "hidden_find",
+        "cards_build",
+        "odd_one_out",
+      ];
 
-    const totalRounds = allTenGames.length; // 10 juegos distintos
-    const selectedItems = this.ai.selectAdaptiveItems(
-      this.activeLevel.items,
-      totalRounds
-    );
+      const totalRounds = allTenGames.length; // 10 juegos distintos
+      const selectedItems = this.ai.selectAdaptiveItems(
+        this.activeLevel.items,
+        totalRounds
+      );
 
-    const shuffledTypes = this._shuffleArray(allTenGames);
+      const shuffledTypes = this._shuffleArray(allTenGames);
 
-    this.gameRounds = selectedItems.map((item, idx) => ({
-      item,
-      type: shuffledTypes[idx],
-    }));
+      this.gameRounds = selectedItems.map((item, idx) => ({
+        item,
+        type: shuffledTypes[idx],
+      }));
+    }
 
     this.roundIndex = 0;
     this.firstTryCorrectCount = 0;
@@ -538,6 +656,12 @@ class LeoConAlegriaApp {
         break;
       case "odd_one_out":
         this._renderOddOneOutGame(round.item);
+        break;
+      case "rhyme":
+        this._renderRhymeGame(round.item);
+        break;
+      case "memory":
+        this._renderMemoryGame();
         break;
       default:
         this._renderPuzzleGame(round.item, "start");
@@ -653,7 +777,7 @@ class LeoConAlegriaApp {
           if (!this.roundHadError) this.firstTryCorrectCount += 1;
 
           this.audio.playSuccess();
-          this.gameFeedback.textContent = `¡Muy bien, Melani! ${puzzle.fullWord}`;
+          this.gameFeedback.textContent = `¡Muy bien${this._commaName()}! ${puzzle.fullWord}`;
           this.gameFeedback.className = "game-feedback feedback-ok";
 
           this._speakFeedbackLocked(`¡Excelente! ${puzzle.fullWord}`, () => {
@@ -813,7 +937,7 @@ class LeoConAlegriaApp {
         this.gameFeedback.textContent = `¡Escribiste perfecto "${puzzle.fullWord}"!`;
         this.gameFeedback.className = "game-feedback feedback-ok";
 
-        this._speakFeedbackLocked(`¡Excelente, Melani! ${puzzle.fullWord}`, () => {
+        this._speakFeedbackLocked(`¡Excelente${this._commaName()}! ${puzzle.fullWord}`, () => {
           this._advanceRound();
         });
       } else {
@@ -922,7 +1046,7 @@ class LeoConAlegriaApp {
 
   /**
    * MINIJUEGO 4 (NIVEL 10): Cartas para armar palabras.
-   * Melani toca las cartas desordenadas en orden para formar la palabra.
+   * ${this._childName()} toca las cartas desordenadas en orden para formar la palabra.
    */
   _renderCardsGame(item) {
     this.gameModeTitle.textContent = "🃏 Arma la palabra";
@@ -1009,11 +1133,11 @@ class LeoConAlegriaApp {
               if (!this.roundHadError) this.firstTryCorrectCount += 1;
 
               this.audio.playSuccess();
-              this.gameFeedback.textContent = `¡Muy bien, Melani! Armaste "${targetWord}"`;
+              this.gameFeedback.textContent = `¡Muy bien${this._commaName()}! Armaste "${targetWord}"`;
               this.gameFeedback.className = "game-feedback feedback-ok";
 
               this._speakFeedbackLocked(
-                `¡Excelente, Melani! Formaste ${targetWord}`,
+                `¡Excelente${this._commaName()}! Formaste ${targetWord}`,
                 () => this._advanceRound()
               );
             } else {
@@ -1053,7 +1177,7 @@ class LeoConAlegriaApp {
 
   /**
    * MINIJUEGO 5 (NIVEL 11): Sopa de letras sencilla.
-   * Melani toca las letras en orden (horizontal o vertical) para encontrar
+   * ${this._childName()} toca las letras en orden (horizontal o vertical) para encontrar
    * cada palabra ilustrada.
    */
   _renderWordSearchGame(item) {
@@ -1236,6 +1360,10 @@ class LeoConAlegriaApp {
       drawTarget = item.puzzle.missing;
     }
 
+    drawTarget = drawTarget
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
     drawTarget =
       caseMode === "upper"
         ? drawTarget.toUpperCase()
@@ -1254,7 +1382,7 @@ class LeoConAlegriaApp {
     const width = 420;
     const height = 220;
 
-    // Canvas visible donde dibuja Melani
+    // Canvas visible donde dibuja ${this._childName()}
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
@@ -1307,7 +1435,7 @@ class LeoConAlegriaApp {
       ctx.strokeText(drawTarget, width / 2, height / 2 + 6);
       ctx.restore();
 
-      // Superponer los trazos de Melani
+      // Superponer los trazos de ${this._childName()}
       ctx.drawImage(userCanvas, 0, 0);
     };
 
@@ -1444,11 +1572,11 @@ class LeoConAlegriaApp {
         if (!this.roundHadError) this.firstTryCorrectCount += 1;
 
         this.audio.playSuccess();
-        this.gameFeedback.textContent = `¡Qué lindo dibujaste "${drawTarget}", Melani!`;
+        this.gameFeedback.textContent = `¡Qué lindo dibujaste "${drawTarget}"${this._commaName()}!`;
         this.gameFeedback.className = "game-feedback feedback-ok";
 
         this._speakFeedbackLocked(
-          `¡Hermoso dibujo, Melani! Hiciste ${drawTarget}.`,
+          `¡Hermoso dibujo${this._commaName()}! Hiciste ${drawTarget}.`,
           () => this._advanceRound()
         );
       } else {
@@ -1551,11 +1679,11 @@ class LeoConAlegriaApp {
           if (foundCount === totalToFind) {
             this.ai.recordAttempt(item.id, !this.roundHadError, elapsed);
             if (!this.roundHadError) this.firstTryCorrectCount += 1;
-            this.gameFeedback.textContent = `¡Encontraste todas las "${targetChar}", Melani!`;
+            this.gameFeedback.textContent = `¡Encontraste todas las "${targetChar}"${this._commaName()}!`;
             this.gameFeedback.className = "game-feedback feedback-ok";
 
             this._speakFeedbackLocked(
-              `¡Excelente, Melani! Encontraste todas las ${targetChar}.`,
+              `¡Excelente${this._commaName()}! Encontraste todas las ${targetChar}.`,
               () => this._advanceRound()
             );
           }
@@ -1632,11 +1760,11 @@ class LeoConAlegriaApp {
           if (!this.roundHadError) this.firstTryCorrectCount += 1;
 
           this.audio.playSuccess();
-          this.gameFeedback.textContent = `¡La encontraste, Melani! Ahí estaba la "${targetChar}".`;
+          this.gameFeedback.textContent = `¡La encontraste${this._commaName()}! Ahí estaba la "${targetChar}".`;
           this.gameFeedback.className = "game-feedback feedback-ok";
 
           this._speakFeedbackLocked(
-            `¡Bravo, Melani! Encontraste la ${targetChar} escondida.`,
+            `¡Bravo${this._commaName()}! Encontraste la ${targetChar} escondida.`,
             () => this._advanceRound()
           );
         } else {
@@ -1710,7 +1838,7 @@ class LeoConAlegriaApp {
           this.gameFeedback.className = "game-feedback feedback-ok";
 
           this._speakFeedbackLocked(
-            `¡Genial, Melani! ${intruder} era el intruso.`,
+            `¡Genial${this._commaName()}! ${intruder} era el intruso.`,
             () => this._advanceRound()
           );
         } else {
@@ -1765,20 +1893,20 @@ class LeoConAlegriaApp {
     if (!passed) {
       // No aprobó el examen final de vocales con 100% perfecto
       this.victoryEmoji.textContent = "💪";
-      this.victoryTitle.textContent = "¡Casi lo logras, Melani!";
+      this.victoryTitle.textContent = `¡Casi lo logras${this._commaName()}!`;
       this.victoryMessage.textContent = `Acertaste ${this.firstTryCorrectCount} de ${total} a la primera. Para pasar a las sílabas necesitas todas perfectas sin errores.`;
       this.victoryStars.textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
       this.btnVictoryReplay.textContent = "🔄 Repetir examen";
 
       this.audio.playGentleError();
       this.audio.speak(
-        `¡Casi lo logras, Melani! Sacaste ${this.firstTryCorrectCount} de ${total}. Para pasar a las sílabas necesitas todas perfectas. ¡Intentemos otra vez!`
+        `¡Casi lo logras${this._commaName()}! Sacaste ${this.firstTryCorrectCount} de ${total}. Para pasar a las sílabas necesitas todas perfectas. ¡Intentemos otra vez!`
       );
       return;
     }
 
     this.victoryEmoji.textContent = "🏆";
-    this.victoryTitle.textContent = "¡Muy bien, Melani!";
+    this.victoryTitle.textContent = `¡Muy bien${this._commaName()}!`;
     this.victoryMessage.textContent = requiresPerfect
       ? `¡Examen perfecto! Desbloqueaste las sílabas.`
       : `¡Completaste "${this.activeLevel.title}"!`;
@@ -1789,7 +1917,7 @@ class LeoConAlegriaApp {
     this._launchConfetti();
     this.audio.speak(
       requiresPerfect
-        ? "¡Felicidades, Melani! Sacaste calificación perfecta y desbloqueaste las sílabas."
+        ? `¡Felicidades${this._commaName()}! Sacaste calificación perfecta y desbloqueaste las sílabas.`
         : this.prompts.gameComplete
     );
   }
@@ -1870,14 +1998,19 @@ class LeoConAlegriaApp {
             ? "fill-red"
             : "fill-gray";
 
-        const barWidth = item.attempts > 0 ? Math.max(10, item.accuracy) : 0;
+        const barWidth =
+          item.attempts > 0
+            ? item.status === "learning"
+              ? Math.min(70, Math.max(15, item.accuracy))
+              : Math.max(10, item.accuracy)
+            : 0;
 
         const card = document.createElement("div");
         card.className = "progress-item-card";
         card.innerHTML = `
           <div class="progress-item-top">
-            <span>${item.label}</span>
-            <span>${item.attempts > 0 ? `${item.accuracy}%` : "—"}</span>
+            <span>${item.subtext ? `${item.label} · ${item.subtext}` : item.label}</span>
+            <span>${item.attempts > 0 ? `${barWidth}%` : "—"}</span>
           </div>
           <div class="progress-bar-bg">
             <div class="progress-bar-fill ${fillClass}" style="width: ${barWidth}%"></div>
@@ -1924,6 +2057,149 @@ class LeoConAlegriaApp {
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+  }
+
+  _renderRhymeGame(item) {
+    this.gameModeTitle.textContent = "🎵 Encuentra la rima";
+    const rhyme = item.rhyme;
+    if (!rhyme) return;
+
+    this.currentRepeatAction = () => {
+      this.audio.speak(`¿Qué palabra rima con ${rhyme.baseWord}?`);
+    };
+
+    const prompt = document.createElement("p");
+    prompt.className = "puzzle-prompt";
+    prompt.innerHTML = `¿Qué palabra rima con <strong>${rhyme.baseWord}</strong>?`;
+
+    const baseCard = document.createElement("div");
+    baseCard.className = "rhyme-base-card";
+    baseCard.innerHTML = `<span class="rhyme-emoji">${rhyme.baseEmoji}</span><span class="rhyme-word">${rhyme.baseWord}</span>`;
+    baseCard.addEventListener("click", () => this.currentRepeatAction());
+
+    const row = document.createElement("div");
+    row.className = "options-row";
+
+    const options = this._shuffleArray(rhyme.options);
+    let answered = false;
+
+    options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.className = "btn-option btn-rhyme-option";
+      btn.innerHTML = `<span>${opt.emoji}</span><span>${opt.word}</span>`;
+      btn.addEventListener("click", () => {
+        if (answered || this.isInputLocked) return;
+        const responseMs = Date.now() - this.roundStartTime;
+        const isCorrect = opt.word === rhyme.correct;
+        this.ai.recordAttempt(item.id, isCorrect, responseMs);
+
+        if (isCorrect) {
+          answered = true;
+          btn.classList.add("correct");
+          if (this.roundHadError) {
+            // already marked
+          } else {
+            this.firstTryCorrectCount += 1;
+          }
+          this.audio.playSuccess();
+          this.gameFeedback.textContent = `¡Muy bien${this._commaName()}! ${rhyme.baseWord} rima con ${rhyme.correct}.`;
+          this._speakFeedbackLocked(
+            `¡Excelente${this._commaName()}! ${rhyme.baseWord} rima con ${rhyme.correct}.`,
+            () => this._advanceRound()
+          );
+        } else {
+          this.roundHadError = true;
+          btn.classList.add("wrong");
+          this.audio.playGentleError();
+          this.gameFeedback.textContent = "Escucha el final de la palabra e intenta otra vez.";
+          setTimeout(() => btn.classList.remove("wrong"), 500);
+        }
+      });
+      row.appendChild(btn);
+    });
+
+    this.gameStage.appendChild(prompt);
+    this.gameStage.appendChild(baseCard);
+    this.gameStage.appendChild(row);
+    this.currentRepeatAction();
+  }
+
+  _renderMemoryGame() {
+    this.gameModeTitle.textContent = "🧠 Parejas de lectura";
+    const items = this.activeLevel.items.slice(0, 6);
+
+    this.currentRepeatAction = () => {
+      this.audio.speak("Encuentra cada palabra con su dibujo.");
+    };
+
+    const prompt = document.createElement("p");
+    prompt.className = "puzzle-prompt";
+    prompt.textContent = "Une cada palabra con su dibujo:";
+
+    const grid = document.createElement("div");
+    grid.className = "memory-grid";
+
+    const cards = [];
+    items.forEach((it) => {
+      cards.push({ id: it.id, label: it.display, kind: "word", speak: it.ttsText });
+      cards.push({ id: it.id, label: it.emoji, kind: "emoji", speak: it.ttsText });
+    });
+
+    const shuffled = this._shuffleArray(cards);
+    let firstCard = null;
+    let lockBoard = false;
+    let matchedCount = 0;
+
+    shuffled.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.className = `memory-card ${c.kind === "emoji" ? "memory-emoji" : "memory-word"}`;
+      btn.textContent = c.label;
+      btn.addEventListener("click", () => {
+        if (lockBoard || btn.classList.contains("matched") || btn === firstCard?.btn) return;
+        this.audio.playClick();
+        btn.classList.add("selected");
+        if (c.kind === "word") this.audio.speak(c.speak);
+
+        if (!firstCard) {
+          firstCard = { c, btn };
+          return;
+        }
+
+        if (firstCard.c.id === c.id) {
+          firstCard.btn.classList.remove("selected");
+          btn.classList.remove("selected");
+          firstCard.btn.classList.add("matched");
+          btn.classList.add("matched");
+          firstCard = null;
+          matchedCount += 1;
+          this.audio.playSuccess();
+          this.gameFeedback.textContent = `¡Pareja encontrada! (${matchedCount}/${items.length})`;
+
+          if (matchedCount === items.length) {
+            this.firstTryCorrectCount = 1;
+            this._speakFeedbackLocked(
+              `¡Genial${this._commaName()}! Encontraste todas las parejas.`,
+              () => this._advanceRound()
+            );
+          }
+        } else {
+          lockBoard = true;
+          this.audio.playGentleError();
+          const prevBtn = firstCard.btn;
+          firstCard = null;
+          setTimeout(() => {
+            prevBtn.classList.remove("selected");
+            btn.classList.remove("selected");
+            lockBoard = false;
+          }, 600);
+        }
+      });
+      grid.appendChild(btn);
+    });
+
+    this.gameStage.appendChild(prompt);
+    this.gameStage.appendChild(grid);
+    this.currentRepeatAction();
   }
 }
 

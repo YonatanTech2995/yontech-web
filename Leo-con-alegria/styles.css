@@ -9,25 +9,25 @@
    ========================================================================== */
 
 :root {
-  --bg-page: #FDFBF7;
+  --bg-page: #F6F7F9;
   --surface: #FFFFFF;
-  --border-soft: #E5E7EB;
-  --text-main: #1F2937;
-  --text-soft: #6B7280;
+  --border-soft: #E2E8F0;
+  --text-main: #1E293B;
+  --text-soft: #64748B;
 
-  --green: #38B26E;
-  --green-shadow: #288A53;
+  --green: #2F9E66;
+  --green-shadow: #237A4E;
   --blue: #3B82F6;
   --blue-shadow: #2563EB;
-  --yellow: #FBBF24;
+  --yellow: #F59E0B;
   --yellow-shadow: #D97706;
-  --red: #EF4444;
-  --red-shadow: #DC2626;
-  --gray-btn: #F3F4F6;
-  --gray-shadow: #D1D5DB;
+  --red: #E11D48;
+  --red-shadow: #BE123C;
+  --gray-btn: #F1F5F9;
+  --gray-shadow: #CBD5E1;
 
-  --radius-card: 24px;
-  --radius-btn: 18px;
+  --radius-card: 20px;
+  --radius-btn: 14px;
   --radius-pill: 999px;
   --font-main: 'Poppins', sans-serif;
 }
@@ -1362,4 +1362,167 @@ textarea {
     min-height: 110px;
     font-size: 1.65rem;
   }
+}
+
+/* ==========================================================================
+   Logo, ingreso de nombre, progreso en archivo y nuevos juegos
+   ========================================================================== */
+.brand-logo {
+  height: 36px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.home-name-box {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0 8px;
+}
+
+.name-input {
+  padding: 12px 16px;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-btn);
+  font-size: 1rem;
+  color: var(--text-main);
+  background: #FFFFFF;
+  min-width: 210px;
+  outline: none;
+}
+
+.name-input:focus {
+  border-color: var(--blue);
+}
+
+.home-file-actions {
+  margin-top: 14px;
+}
+
+.btn-file-link {
+  background: transparent;
+  border: 1px dashed var(--border-soft);
+  color: var(--text-soft);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-file-link:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.btn-step-blue {
+  background: var(--blue);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--blue-shadow);
+}
+
+.rhyme-base-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 28px;
+  background: #F8FAFC;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  margin: 10px auto 18px;
+  cursor: pointer;
+}
+
+.rhyme-emoji {
+  font-size: 2.6rem;
+}
+
+.rhyme-word {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.btn-rhyme-option {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 120px;
+  padding: 14px 18px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  margin: 12px auto;
+}
+
+.memory-card {
+  min-height: 82px;
+  border-radius: var(--radius-btn);
+  border: 2px solid var(--border-soft);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.memory-word {
+  font-size: 1.15rem;
+}
+
+.memory-emoji {
+  font-size: 2.2rem;
+}
+
+.memory-card.selected {
+  border-color: var(--blue);
+  background: #EFF6FF;
+  transform: translateY(-2px);
+}
+
+.memory-card.matched {
+  border-color: var(--green);
+  background: #ECFDF5;
+  color: var(--green-shadow);
+  cursor: default;
+}
+
+/* Botones sencillos, limpios y amigables para niños */
+.btn-play,
+.btn-step,
+.btn-listen,
+.btn-listen-small,
+.btn-option,
+.btn-parents,
+.btn-back,
+.btn-reset {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 14px !important;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.btn-play:hover,
+.btn-step:hover,
+.btn-listen:hover,
+.btn-option:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
+}
+
+.btn-play:active,
+.btn-step:active,
+.btn-listen:active,
+.btn-option:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
 }

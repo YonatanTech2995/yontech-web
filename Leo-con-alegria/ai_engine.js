@@ -26,6 +26,7 @@ class AdaptiveLearningEngine {
    */
   _createDefaultState() {
     return {
+      childName: "",    // Nombre del estudiante
       unlockedLevel: 1, // Nivel 1 desbloqueado desde el inicio
       levelStars: {},   // Ej: { "1": 3, "2": 2 }
       items: {},        // Métricas por itemId
@@ -42,6 +43,7 @@ class AdaptiveLearningEngine {
       if (!raw) return this._createDefaultState();
       const parsed = JSON.parse(raw);
       return {
+        childName: typeof parsed.childName === "string" ? parsed.childName : "",
         unlockedLevel: parsed.unlockedLevel || 1,
         levelStars: parsed.levelStars || {},
         items: parsed.items || {},
@@ -66,8 +68,48 @@ class AdaptiveLearningEngine {
    * Reinicia todo el progreso guardado (usado desde el panel de padres).
    */
   resetAllProgress() {
+    const keepName = this.state.childName || "";
     this.state = this._createDefaultState();
+    this.state.childName = keepName;
     this._saveState();
+  }
+
+  setChildName(name) {
+    this.state.childName = (name || "").trim();
+    this._saveState();
+  }
+
+  getChildName() {
+    return this.state.childName || "";
+  }
+
+  exportProgress() {
+    return JSON.stringify(
+      {
+        app: "LeoConAlegria",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        state: this.state,
+      },
+      null,
+      2
+    );
+  }
+
+  importProgress(jsonText) {
+    const parsed = JSON.parse(jsonText);
+    const incoming = parsed && parsed.state ? parsed.state : parsed;
+    if (!incoming || typeof incoming !== "object") {
+      throw new Error("Archivo de progreso inválido.");
+    }
+    this.state = {
+      childName: typeof incoming.childName === "string" ? incoming.childName : "",
+      unlockedLevel: Math.max(1, Number(incoming.unlockedLevel) || 1),
+      levelStars: incoming.levelStars && typeof incoming.levelStars === "object" ? incoming.levelStars : {},
+      items: incoming.items && typeof incoming.items === "object" ? incoming.items : {},
+    };
+    this._saveState();
+    return this.state;
   }
 
   /**

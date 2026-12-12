@@ -15,9 +15,9 @@
 
 window.PEDAGOGICAL_DATA = {
   prompts: {
-    welcome: "¡Hola Melani! Vamos a aprender a leer juntos. Toca el botón verde para jugar.",
-    map: "Elige un nivel para empezar, Melani.",
-    gameComplete: "¡Muy bien, Melani! Completaste el nivel.",
+    welcome: "¡Hola! Vamos a aprender a leer juntos. Escribe o di tu nombre y toca el botón para jugar.",
+    map: "Elige un nivel para empezar.",
+    gameComplete: "¡Muy bien! Completaste el nivel.",
   },
 
   levels: [
@@ -1119,6 +1119,65 @@ window.PEDAGOGICAL_DATA = {
           ttsText: "Mi mamá pasea por la loma", speechTarget: "mi mamá pasea por la loma", phoneticVariants: ["mi mama pasea por la loma"],
           puzzle: { prompt: "Completa la frase", prefix: "Mi mamá pasea por la ", missing: "loma", suffix: "", options: ["loma", "sopa", "noche"], fullWord: "Mi mamá pasea por la loma" },
         },
+      ],
+    },
+
+    // ========================================================================
+    // NIVEL 14: RIMAS DIVERTIDAS
+    // ========================================================================
+    {
+      id: 14,
+      title: "Nivel 14: Rimas Divertidas",
+      shortTitle: "Rimas",
+      icon: "🎵",
+      gameMode: "rhyme",
+      lessonLimit: 5,
+      items: [
+        {
+          id: "rm_1", display: "Gato — Pato", cleanText: "Gato rima con Pato", chunks: ["Gato", "Pato"], emoji: "🐱", subtext: "Terminan en -ato",
+          ttsText: "Gato rima con pato", speechTarget: "gato", phoneticVariants: ["gato"],
+          rhyme: { baseWord: "Gato", baseEmoji: "🐱", correct: "Pato", correctEmoji: "🦆", options: [{ word: "Pato", emoji: "🦆" }, { word: "Mesa", emoji: "🪑" }, { word: "Sol", emoji: "☀️" }] },
+        },
+        {
+          id: "rm_2", display: "Luna — Cuna", cleanText: "Luna rima con Cuna", chunks: ["Luna", "Cuna"], emoji: "🌙", subtext: "Terminan en -una",
+          ttsText: "Luna rima con cuna", speechTarget: "luna", phoneticVariants: ["luna"],
+          rhyme: { baseWord: "Luna", baseEmoji: "🌙", correct: "Cuna", correctEmoji: "🛏️", options: [{ word: "Cuna", emoji: "🛏️" }, { word: "Perro", emoji: "🐶" }, { word: "Pan", emoji: "🍞" }] },
+        },
+        {
+          id: "rm_3", display: "Sol — Caracol", cleanText: "Sol rima con Caracol", chunks: ["Sol", "Caracol"], emoji: "☀️", subtext: "Terminan en -ol",
+          ttsText: "Sol rima con caracol", speechTarget: "sol", phoneticVariants: ["sol"],
+          rhyme: { baseWord: "Sol", baseEmoji: "☀️", correct: "Caracol", correctEmoji: "🐌", options: [{ word: "Caracol", emoji: "🐌" }, { word: "Casa", emoji: "🏠" }, { word: "Flor", emoji: "🌸" }] },
+        },
+        {
+          id: "rm_4", display: "Casa — Taza", cleanText: "Casa rima con Taza", chunks: ["Casa", "Taza"], emoji: "🏠", subtext: "Terminan en -asa / -aza",
+          ttsText: "Casa rima con taza", speechTarget: "casa", phoneticVariants: ["casa"],
+          rhyme: { baseWord: "Casa", baseEmoji: "🏠", correct: "Taza", correctEmoji: "☕", options: [{ word: "Taza", emoji: "☕" }, { word: "Nube", emoji: "☁️" }, { word: "Tren", emoji: "🚂" }] },
+        },
+        {
+          id: "rm_5", display: "León — Avión", cleanText: "León rima con Avión", chunks: ["León", "Avión"], emoji: "🦁", subtext: "Terminan en -ón",
+          ttsText: "León rima con avión", speechTarget: "león", phoneticVariants: ["leon"],
+          rhyme: { baseWord: "León", baseEmoji: "🦁", correct: "Avión", correctEmoji: "✈️", options: [{ word: "Avión", emoji: "✈️" }, { word: "Sopa", emoji: "🥣" }, { word: "Rana", emoji: "🐸" }] },
+        },
+      ],
+    },
+
+    // ========================================================================
+    // NIVEL 15: PAREJAS DE LECTURA (MEMORIA)
+    // ========================================================================
+    {
+      id: 15,
+      title: "Nivel 15: Parejas de Lectura",
+      shortTitle: "Memoria",
+      icon: "🧠",
+      gameMode: "memory",
+      lessonLimit: 6,
+      items: [
+        { id: "mm_1", display: "SOL", cleanText: "Sol", chunks: ["SOL"], emoji: "☀️", subtext: "Estrella", ttsText: "Sol", speechTarget: "sol", phoneticVariants: ["sol"] },
+        { id: "mm_2", display: "LUNA", cleanText: "Luna", chunks: ["LU", "NA"], emoji: "🌙", subtext: "Noche", ttsText: "Luna", speechTarget: "luna", phoneticVariants: ["luna"] },
+        { id: "mm_3", display: "CASA", cleanText: "Casa", chunks: ["CA", "SA"], emoji: "🏠", subtext: "Hogar", ttsText: "Casa", speechTarget: "casa", phoneticVariants: ["casa"] },
+        { id: "mm_4", display: "GATO", cleanText: "Gato", chunks: ["GA", "TO"], emoji: "🐱", subtext: "Mascota", ttsText: "Gato", speechTarget: "gato", phoneticVariants: ["gato"] },
+        { id: "mm_5", display: "FLOR", cleanText: "Flor", chunks: ["FLOR"], emoji: "🌸", subtext: "Jardín", ttsText: "Flor", speechTarget: "flor", phoneticVariants: ["flor"] },
+        { id: "mm_6", display: "TREN", cleanText: "Tren", chunks: ["TREN"], emoji: "🚂", subtext: "Viaje", ttsText: "Tren", speechTarget: "tren", phoneticVariants: ["tren"] },
       ],
     },
   ],

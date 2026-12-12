@@ -31,11 +31,32 @@ class AudioEngine {
     const pickVoice = () => {
       const voices = window.speechSynthesis.getVoices();
       if (!voices || voices.length === 0) return;
-      this.spanishVoice =
-        voices.find((v) => v.lang.toLowerCase() === "es-mx") ||
-        voices.find((v) => v.lang.toLowerCase() === "es-es") ||
-        voices.find((v) => v.lang.toLowerCase().startsWith("es")) ||
-        null;
+
+      const spanishVoices = voices.filter((v) =>
+        v.lang.toLowerCase().startsWith("es")
+      );
+      if (spanishVoices.length === 0) {
+        this.spanishVoice = null;
+        return;
+      }
+
+      // Priorizar voces masculinas y naturales en español
+      const scoreVoice = (v) => {
+        const name = v.name.toLowerCase();
+        const lang = v.lang.toLowerCase();
+        let score = 0;
+        if (/alonso|jorge|pablo|diego|raul|andres|carlos|tomas|mateo|male|hombre/.test(name)) score += 60;
+        if (name.includes("natural")) score += 40;
+        if (name.includes("online")) score += 30;
+        if (name.includes("google")) score += 25;
+        if (name.includes("microsoft")) score += 20;
+        if (lang === "es-co" || lang === "es-mx" || lang === "es-es" || lang === "es-us") score += 10;
+        if (!v.localService) score += 8;
+        return score;
+      };
+
+      spanishVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      this.spanishVoice = spanishVoices[0];
     };
 
     pickVoice();
@@ -79,8 +100,8 @@ class AudioEngine {
     if (this.spanishVoice) {
       utterance.voice = this.spanishVoice;
     }
-    utterance.rate = 0.85;
-    utterance.pitch = 1.1;
+    utterance.rate = 0.94;
+    utterance.pitch = 0.92;
     utterance.volume = 1.0;
 
     let finished = false;

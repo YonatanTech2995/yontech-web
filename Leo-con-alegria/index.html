@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LeoConAlegría — Melani aprende a leer</title>
+  <title>LeoConAlegría — Aprende a leer jugando</title>
 
   <!--
     Tipografía obligatoria: Google Fonts Poppins (400, 600, 700, 800).
@@ -33,7 +33,7 @@
     </button>
 
     <div class="brand">
-      <span class="brand-icon" aria-hidden="true">🦉</span>
+      <img src="../Recursos/logo.png" alt="Yontech Innovations" class="brand-logo" />
       <span class="brand-name">LeoConAlegría</span>
     </div>
 
@@ -55,7 +55,7 @@
 
   <main class="app-main">
     <!-- =========================================================
-         PANTALLA 1: INICIO PERSONALIZADO PARA MELANI
+         PANTALLA 1: INICIO PERSONALIZADO
          ========================================================= -->
     <section id="screen-home" class="screen active" aria-labelledby="home-title">
       <div class="card-clean home-box">
@@ -85,17 +85,29 @@
           </svg>
         </div>
 
-        <h1 id="home-title" class="title-big">¡Hola, Melani!</h1>
+        <h1 id="home-title" class="title-big">¡Hola! ¿Cómo te llamas?</h1>
+
+        <div class="home-name-box">
+          <input
+            id="child-name-input"
+            type="text"
+            class="name-input"
+            placeholder="Escribe tu nombre aquí..."
+            maxlength="24"
+            autocomplete="off"
+          />
+          <button id="btn-save-name" class="btn-step btn-step-green">Listo</button>
+        </div>
 
         <!-- Único uso del micrófono: saludo personalizado diciendo su nombre -->
         <div id="home-mic-box" class="home-mic-box">
           <p id="home-mic-status" class="home-mic-status">
-            Toca el micrófono y di: <strong>"Melani"</strong>
+            O toca el micrófono y <strong>di tu nombre</strong>
           </p>
           <button
             id="btn-home-mic"
             class="btn-mic-small"
-            aria-label="Tocar el micrófono y decir Melani"
+            aria-label="Tocar el micrófono y decir tu nombre"
           >
             🎤
           </button>
@@ -107,8 +119,15 @@
           </button>
 
           <button id="btn-home-listen" class="btn-listen" aria-label="Escuchar de nuevo">
-            🔊 Escuchar de nuevo
+            🔊 Escuchar saludo
           </button>
+        </div>
+
+        <div class="home-file-actions">
+          <button id="btn-upload-progress-home" class="btn-file-link" type="button">
+            📂 Cargar progreso guardado
+          </button>
+          <input id="progress-file-input" type="file" accept=".json,application/json" class="hidden" />
         </div>
       </div>
     </section>
@@ -118,7 +137,7 @@
          ========================================================= -->
     <section id="screen-map" class="screen" aria-labelledby="map-title">
       <div class="map-header">
-        <h2 id="map-title" class="title-medium">Elige un nivel, Melani</h2>
+        <h2 id="map-title" class="title-medium">Elige un nivel</h2>
         <button id="btn-map-listen" class="btn-listen-small">
           🔊 Escuchar de nuevo
         </button>
@@ -190,7 +209,7 @@
     <section id="screen-victory" class="screen" aria-labelledby="victory-title">
       <div class="card-clean victory-box">
         <div id="victory-emoji" class="victory-emoji" aria-hidden="true">🏆</div>
-        <h2 id="victory-title" class="title-big">¡Muy bien, Melani!</h2>
+        <h2 id="victory-title" class="title-big">¡Muy bien!</h2>
         <p id="victory-message" class="victory-sub">¡Completaste el nivel!</p>
         <div class="victory-stars" id="victory-stars">⭐⭐⭐</div>
 
@@ -212,10 +231,12 @@
       <div class="card-clean progress-box">
         <div class="map-header">
           <div>
-            <h2 id="progress-title" class="title-medium">Progreso de Melani</h2>
-            <p class="panel-note">Seguimiento adaptativo guardado en este dispositivo</p>
+            <h2 id="progress-title" class="title-medium">Progreso del estudiante</h2>
+            <p class="panel-note">Guarda o carga el progreso en un archivo sin usar cuentas ni contraseñas</p>
           </div>
           <div class="panel-btns">
+            <button id="btn-download-progress" class="btn-step btn-step-blue" type="button">⬇️ Descargar progreso</button>
+            <button id="btn-upload-progress-panel" class="btn-step btn-step-gray" type="button">⬆️ Subir progreso</button>
             <button id="btn-reset-progress" class="btn-reset">Reiniciar datos</button>
             <button id="btn-close-progress" class="btn-step btn-step-green">Volver</button>
           </div>

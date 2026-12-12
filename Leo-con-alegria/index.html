@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeoConAlegría — Melani aprende a leer</title>
+
+  <!--
+    Tipografía obligatoria: Google Fonts Poppins (400, 600, 700, 800).
+    Su letra "a" de un solo piso es fundamental para el aprendizaje infantil.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Contenedor global para confeti en celebraciones -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- Barra superior minimalista -->
+  <header class="top-bar">
+    <button
+      id="btn-home-nav"
+      class="btn-back hidden"
+      aria-label="Volver al mapa de niveles"
+    >
+      ⬅️ Niveles
+    </button>
+
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🦉</span>
+      <span class="brand-name">LeoConAlegría</span>
+    </div>
+
+    <div class="top-right">
+      <div class="stars-pill" aria-label="Estrellas ganadas">
+        <span aria-hidden="true">⭐</span>
+        <span id="total-stars">0</span>
+      </div>
+
+      <button
+        id="btn-parent-panel"
+        class="btn-parents"
+        aria-label="Panel de progreso para padres y docentes"
+      >
+        Padres
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- =========================================================
+         PANTALLA 1: INICIO PERSONALIZADO PARA MELANI
+         ========================================================= -->
+    <section id="screen-home" class="screen active" aria-labelledby="home-title">
+      <div class="card-clean home-box">
+        <div
+          class="mascot-box"
+          id="home-mascot"
+          role="button"
+          tabindex="0"
+          aria-label="Toca al búho para escuchar el saludo"
+        >
+          <svg class="mascot-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="100" cy="116" rx="60" ry="64" fill="#5B8DEF" />
+            <ellipse cx="100" cy="128" rx="42" ry="44" fill="#EAF2FF" />
+            <ellipse cx="40" cy="118" rx="16" ry="34" transform="rotate(-12 40 118)" fill="#4374D9" />
+            <ellipse cx="160" cy="118" rx="16" ry="34" transform="rotate(12 160 118)" fill="#4374D9" />
+            <polygon points="50,64 66,38 80,64" fill="#4374D9" />
+            <polygon points="150,64 134,38 120,64" fill="#4374D9" />
+            <circle cx="76" cy="86" r="22" fill="#FFFFFF" />
+            <circle cx="124" cy="86" r="22" fill="#FFFFFF" />
+            <circle cx="78" cy="86" r="10" fill="#1E293B" />
+            <circle cx="122" cy="86" r="10" fill="#1E293B" />
+            <circle cx="81" cy="82" r="3.5" fill="#FFFFFF" />
+            <circle cx="125" cy="82" r="3.5" fill="#FFFFFF" />
+            <polygon points="93,98 107,98 100,112" fill="#F59E0B" />
+            <ellipse cx="78" cy="180" rx="13" ry="6" fill="#F59E0B" />
+            <ellipse cx="122" cy="180" rx="13" ry="6" fill="#F59E0B" />
+          </svg>
+        </div>
+
+        <h1 id="home-title" class="title-big">¡Hola, Melani!</h1>
+
+        <!-- Único uso del micrófono: saludo personalizado diciendo su nombre -->
+        <div id="home-mic-box" class="home-mic-box">
+          <p id="home-mic-status" class="home-mic-status">
+            Toca el micrófono y di: <strong>"Melani"</strong>
+          </p>
+          <button
+            id="btn-home-mic"
+            class="btn-mic-small"
+            aria-label="Tocar el micrófono y decir Melani"
+          >
+            🎤
+          </button>
+        </div>
+
+        <div class="home-actions">
+          <button id="btn-start-play" class="btn-play">
+            Jugar
+          </button>
+
+          <button id="btn-home-listen" class="btn-listen" aria-label="Escuchar de nuevo">
+            🔊 Escuchar de nuevo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: MAPA DE NIVELES
+         ========================================================= -->
+    <section id="screen-map" class="screen" aria-labelledby="map-title">
+      <div class="map-header">
+        <h2 id="map-title" class="title-medium">Elige un nivel, Melani</h2>
+        <button id="btn-map-listen" class="btn-listen-small">
+          🔊 Escuchar de nuevo
+        </button>
+      </div>
+
+      <div id="levels-grid" class="levels-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: FASE A - LECCIÓN INTERACTIVA
+         ========================================================= -->
+    <section id="screen-lesson" class="screen" aria-labelledby="lesson-level-title">
+      <div class="lesson-bar">
+        <span id="lesson-level-title" class="level-tag">Nivel 1</span>
+        <div class="progress-dots" id="lesson-dots" aria-label="Progreso de la lección"></div>
+      </div>
+
+      <div class="card-clean lesson-box">
+        <div id="lesson-visual" class="lesson-emoji" role="button" tabindex="0" aria-label="Toca para escuchar">
+          ✈️
+        </div>
+
+        <div id="lesson-text-display" class="lesson-word" role="button" tabindex="0">
+          A a
+        </div>
+
+        <div id="lesson-subtext" class="lesson-sub">Avión</div>
+
+        <button id="btn-lesson-repeat" class="btn-listen">
+          🔊 Escuchar de nuevo
+        </button>
+      </div>
+
+      <div class="lesson-nav">
+        <button id="btn-lesson-prev" class="btn-step btn-step-gray">
+          ⬅️ Anterior
+        </button>
+        <button id="btn-lesson-next" class="btn-step btn-step-green">
+          Siguiente ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 4: FASE B - MINIJUEGOS
+         ========================================================= -->
+    <section id="screen-game" class="screen" aria-labelledby="game-mode-title">
+      <div class="game-top">
+        <span id="game-mode-title" class="level-tag">Juego</span>
+        <div class="game-bar-bg">
+          <div id="game-progress-fill" class="game-bar-fill" style="width: 0%"></div>
+        </div>
+        <span id="game-round-counter" class="round-num">1 / 5</span>
+      </div>
+
+      <div id="game-stage" class="card-clean game-box"></div>
+
+      <div class="game-bottom">
+        <button id="btn-game-repeat" class="btn-listen">
+          🔊 Escuchar de nuevo
+        </button>
+        <div id="game-feedback" class="game-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 5: VICTORIA / RESULTADO DEL NIVEL
+         ========================================================= -->
+    <section id="screen-victory" class="screen" aria-labelledby="victory-title">
+      <div class="card-clean victory-box">
+        <div id="victory-emoji" class="victory-emoji" aria-hidden="true">🏆</div>
+        <h2 id="victory-title" class="title-big">¡Muy bien, Melani!</h2>
+        <p id="victory-message" class="victory-sub">¡Completaste el nivel!</p>
+        <div class="victory-stars" id="victory-stars">⭐⭐⭐</div>
+
+        <div class="victory-actions">
+          <button id="btn-victory-map" class="btn-play">
+            Seguir jugando
+          </button>
+          <button id="btn-victory-replay" class="btn-step btn-step-gray">
+            🔄 Repetir nivel
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 6: PANEL DE PROGRESO (PADRES / DOCENTES)
+         ========================================================= -->
+    <section id="screen-progress" class="screen" aria-labelledby="progress-title">
+      <div class="card-clean progress-box">
+        <div class="map-header">
+          <div>
+            <h2 id="progress-title" class="title-medium">Progreso de Melani</h2>
+            <p class="panel-note">Seguimiento adaptativo guardado en este dispositivo</p>
+          </div>
+          <div class="panel-btns">
+            <button id="btn-reset-progress" class="btn-reset">Reiniciar datos</button>
+            <button id="btn-close-progress" class="btn-step btn-step-green">Volver</button>
+          </div>
+        </div>
+
+        <div id="progress-summary" class="summary-grid"></div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="dot dot-green"></span> Dominado</span>
+          <span class="legend-item"><span class="dot dot-yellow"></span> En progreso</span>
+          <span class="legend-item"><span class="dot dot-red"></span> Necesita refuerzo</span>
+          <span class="legend-item"><span class="dot dot-gray"></span> Sin practicar</span>
+        </div>
+
+        <div id="progress-details" class="progress-details"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Puerta Parental -->
+  <div id="parent-gate-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="modal-card">
+      <h3 id="gate-title" class="modal-title">Acceso para Padres</h3>
+      <p class="modal-desc">Resuelve esta operación para continuar:</p>
+      <div id="gate-question" class="gate-question">¿Cuánto es 3 × 4?</div>
+      <input
+        id="gate-answer"
+        type="number"
+        inputmode="numeric"
+        class="gate-input"
+        placeholder="Respuesta"
+        autocomplete="off"
+      />
+      <p id="gate-error" class="gate-error hidden">Respuesta incorrecta. Intenta de nuevo.</p>
+      <div class="modal-actions">
+        <button id="btn-gate-cancel" class="btn-step btn-step-gray">Cancelar</button>
+        <button id="btn-gate-submit" class="btn-step btn-step-green">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="data.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="ai_engine.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

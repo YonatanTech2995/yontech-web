@@ -50,7 +50,7 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 0 30px;
-    position: fixed;
+
     top: 0;
     left: 0;
     width: 100%;
@@ -132,12 +132,16 @@ nav a {
 
 .bannerPrincipal {
     width: 100%;
-    margin-top: 100px;
+
 }
 
 .bannerPrincipal img {
     width: 100%;
     height: auto;
+}
+
+.bannerMovil {
+    display: none;
 }
 
 .seccionSoftware {
@@ -147,13 +151,13 @@ nav a {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.seccionSoftware > div:first-child {
+.seccionSoftware>div:first-child {
     text-align: center;
     max-width: 750px;
     margin: 0 auto 40px;
 }
 
-.seccionSoftware > div:first-child p {
+.seccionSoftware>div:first-child p {
     margin-top: 12px;
     color: #555555;
     font-size: 1rem;
@@ -184,7 +188,7 @@ nav a {
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
 }
 
-.tarjeta > span {
+.tarjeta>span {
     align-self: flex-start;
     background-color: #111111;
     color: #ffffff;
@@ -304,6 +308,21 @@ nav a {
     border: 0;
 }
 
+.btn {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #111111;
+    text-decoration: none;
+    font-size: 18px;
+    justify-content: center;
+    margin-left: auto;
+    padding: 12px 28px;
+    margin-top: 10px;
+
+}
+
 @media (max-width: 768px) {
     header {
         height: auto;
@@ -336,10 +355,78 @@ nav a {
     }
 
     .bannerPrincipal {
-        margin-top: 135px;
+        display: none;
+    }
+
+    .bannerMovil {
+        display: block;
+        margin: 145px 16px 10px;
+        padding: 24px 20px;
+        background: #1e293b;
+        color: #f1f5f9;
+        border-radius: 16px;
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .bannerMovil h2 {
+        font-size: 1.4rem;
+        margin-bottom: 12px;
+        color: #ffffff;
+    }
+
+    .bannerMovil p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #e2e8f0;
     }
 
     .presentacion {
         margin-top: 140px;
     }
+}
+
+.footer {
+    background-color: #0b0b0b;
+    color: #9ca3af;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 50px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-redes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.footer-redes a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d1d5db;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-redes a:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.footer-redes svg {
+    width: 20px;
+    height: 20px;
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+    color: #9ca3af;
 }

@@ -4,6 +4,11 @@
     box-sizing: border-box;
 }
 
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #111111;
+}
+
 h1 {
     color: #ffffff;
     text-align: center;
@@ -11,52 +16,21 @@ h1 {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
-.seccionSoftware {
-    padding: 40px 20px;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    color: #111111;
-    text-align: center;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.contenedorTarjetas {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin: 40px 0 auto 0;
-
-}
-
-.tarjeta {
-    background-color: azure;
-    border: 1px solid #111111;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s, box-shodow 0.2s ease;
-}
-
-.detallestarjeta {
-    display: flex;
-    align-items: center;
-}
-
+/* ==========================================================================
+   Header & Navegación
+   ========================================================================== */
 header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    justify-content: space-between;
     align-items: center;
     padding: 0 30px;
-
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100px;
     z-index: 1000;
-    background: linear-gradient(90deg, #ffffff, #111111)
+    background: linear-gradient(90deg, #ffffff, #111111);
 }
 
 .logo {
@@ -73,49 +47,12 @@ header {
 .titulo {
     font-size: 1.5rem;
     text-align: center;
-
-}
-
-.contacto a {
-    display: inline-block;
-    align-items: center;
-    padding: 10px 20px;
-    background-color: grey;
-    border-radius: 9999px;
-}
-
-.presentacion {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    max-width: 1200px;
-    margin: 60px auto;
-    padding: 0 40px;
-}
-
-.presentacion-texto {
-    flex: 1;
-}
-
-.presentacion-texto h2 {
-    font-size: 2.2rem;
-    color: #111111;
-    margin-bottom: 16px;
-}
-
-.presentancion-imagen {
-    width: 10%;
-    height: auto;
-
 }
 
 .navegacion {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     justify-content: flex-end;
-
+    align-items: center;
 }
 
 .listanavegacion {
@@ -130,45 +67,91 @@ nav a {
     text-decoration: none;
 }
 
+/* ==========================================================================
+   Banners (PC y Móvil)
+   ========================================================================== */
 .bannerPrincipal {
     width: 100%;
-
+    margin-top: 100px;
 }
 
 .bannerPrincipal img {
     width: 100%;
     height: auto;
+    display: block;
 }
 
 .bannerMovil {
     display: none;
 }
 
+/* ==========================================================================
+   Secciones (Software y Ajedrez)
+   ========================================================================== */
 .seccionSoftware {
     max-width: 1200px;
     margin: 0 auto;
     padding: 50px 20px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.seccionSoftware>div:first-child {
+.seccionAjedrez {
+    width: 100%;
+    padding: 60px 20px;
+    margin-top: 40px;
+    border-radius: 20px;
+    background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.72)), url("Recursos/fondo_ajedrez.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.seccionSoftware>div:first-child,
+.seccionAjedrez-header {
     text-align: center;
     max-width: 750px;
     margin: 0 auto 40px;
 }
 
-.seccionSoftware>div:first-child p {
+.seccionSoftware h2 {
+    color: #111111;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.seccionAjedrez-header h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+}
+
+.seccionSoftware>div:first-child p,
+.seccionAjedrez-header p {
     margin-top: 12px;
-    color: #555555;
     font-size: 1rem;
     line-height: 1.6;
 }
 
-.contenedorTarjetas {
+.seccionSoftware>div:first-child p {
+    color: #555555;
+}
+
+.seccionAjedrez-header p {
+    color: #e2e8f0;
+}
+
+/* ==========================================================================
+   Tarjetas & Videos
+   ========================================================================== */
+.contenedorTarjetas,
+.contenedorVideos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 360px));
     justify-content: center;
     gap: 28px;
+}
+
+.contenedorTarjetas {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 360px));
+}
+
+.contenedorVideos {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 480px));
 }
 
 .tarjeta {
@@ -254,40 +237,24 @@ nav a {
     background-color: #333333;
 }
 
-.seccionAjedrez {
-    width: 100%;
-    padding: 60px 20px;
-    background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.72)), url("Recursos/fondo_ajedrez.jpg");
-    background-size: cover;
-    background-position: center;
-    border-radius: 20px;
-    margin-top: 40px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.seccionAjedrez-header {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 40px;
-}
-
-.seccionAjedrez-header h2 {
+.btn {
+    display: block;
+    width: fit-content;
+    margin: 28px auto 0;
+    padding: 12px 28px;
+    border-radius: 10px;
+    background-color: #111111;
     color: #ffffff;
-    font-size: 1.8rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.seccionAjedrez-header p {
-    margin-top: 12px;
-    color: #e2e8f0;
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
-.contenedorVideos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 480px));
-    justify-content: center;
-    gap: 28px;
+.btn:hover {
+    background-color: #333333;
+    transform: translateY(-2px);
 }
 
 .video-wrapper {
@@ -301,98 +268,21 @@ nav a {
 
 .video-wrapper iframe {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
 }
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 999px;
-    background-color: #ffffff;
-    color: #111111;
-    text-decoration: none;
-    font-size: 18px;
-    justify-content: center;
-    margin-left: auto;
-    padding: 12px 28px;
-    margin-top: 10px;
-
-}
-
-@media (max-width: 768px) {
-    header {
-        height: auto;
-        padding: 10px 15px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .logo {
-        justify-self: center;
-    }
-
-    .logo img {
-        height: 55px;
-        width: auto;
-    }
-
-    .titulo {
-        font-size: 1.3rem;
-        text-align: center;
-    }
-
-    .listanavegacion {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        font-size: 0.9rem;
-    }
-
-    .bannerPrincipal {
-        display: none;
-    }
-
-    .bannerMovil {
-        display: block;
-        margin: 20px 16px 10px;
-        padding: 24px 20px;
-        background: #1e293b;
-        color: #f1f5f9;
-        border-radius: 16px;
-        text-align: center;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    .bannerMovil h2 {
-        font-size: 1.4rem;
-        margin-bottom: 12px;
-        color: #ffffff;
-    }
-
-    .bannerMovil p {
-        font-size: 0.95rem;
-        line-height: 1.6;
-        color: #e2e8f0;
-    }
-
-    .presentacion {
-        margin-top: 140px;
-    }
-}
-
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 .footer {
     background-color: #0b0b0b;
     color: #9ca3af;
     text-align: center;
     padding: 40px 20px;
     margin-top: 50px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .footer-redes {
@@ -428,5 +318,64 @@ nav a {
 
 .footer-copy {
     font-size: 0.9rem;
-    color: #9ca3af;
+}
+
+/* ==========================================================================
+   Responsive (Móvil <= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        height: auto;
+        padding: 10px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .logo {
+        justify-self: center;
+    }
+
+    .logo img {
+        height: 55px;
+        width: auto;
+    }
+
+    .titulo {
+        font-size: 1.3rem;
+    }
+
+    .listanavegacion {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        font-size: 0.9rem;
+    }
+
+    .bannerPrincipal {
+        display: none;
+    }
+
+    .bannerMovil {
+        display: block;
+        margin: 145px 16px 10px;
+        padding: 24px 20px;
+        background: #1e293b;
+        color: #f1f5f9;
+        border-radius: 16px;
+        text-align: center;
+    }
+
+    .bannerMovil h2 {
+        font-size: 1.4rem;
+        margin-bottom: 12px;
+        color: #ffffff;
+    }
+
+    .bannerMovil p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #e2e8f0;
+    }
 }

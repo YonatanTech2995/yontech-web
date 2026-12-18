@@ -1,0 +1,42 @@
+.footer {
+    background-color: #0b0b0b;
+    color: #9ca3af;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 50px;
+}
+
+.footer-redes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.footer-redes a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d1d5db;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-redes a:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.footer-redes svg {
+    width: 20px;
+    height: 20px;
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+}

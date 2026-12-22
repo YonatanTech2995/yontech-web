@@ -12,8 +12,7 @@
             <ul class="listanavegacion">
                 <li><a href="${base}">Inicio</a></li>
                 <li><a href="${base}Software">Software</a></li>
-                <li><a href="${base}index.html#ajedrez">Ajedrez</a></li>
-                <li><a href="${base}Leo-con-alegria/">Educación</a></li>
+                <li><a href="${base}Ajedrez">Ajedrez</a></li>
                 <li class="contacto"><a href="#footer-contacto">Contacto</a></li>
             </ul>
         </nav>

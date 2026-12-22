@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,24 +12,19 @@
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="icon" type="imagen/png" href="../../Recursos/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- Contenedor global para confeti en celebraciones -->
   <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
 
   <!-- Barra superior minimalista -->
   <header class="top-bar">
-    <button
-      id="btn-home-nav"
-      class="btn-back hidden"
-      aria-label="Volver al mapa de niveles"
-    >
+    <button id="btn-home-nav" class="btn-back hidden" aria-label="Volver al mapa de niveles">
       ⬅️ Niveles
     </button>
 
@@ -43,11 +39,7 @@
         <span id="total-stars">0</span>
       </div>
 
-      <button
-        id="btn-parent-panel"
-        class="btn-parents"
-        aria-label="Panel de progreso para padres y docentes"
-      >
+      <button id="btn-parent-panel" class="btn-parents" aria-label="Panel de progreso para padres y docentes">
         Padres
       </button>
     </div>
@@ -59,13 +51,8 @@
          ========================================================= -->
     <section id="screen-home" class="screen active" aria-labelledby="home-title">
       <div class="card-clean home-box">
-        <div
-          class="mascot-box"
-          id="home-mascot"
-          role="button"
-          tabindex="0"
-          aria-label="Toca al búho para escuchar el saludo"
-        >
+        <div class="mascot-box" id="home-mascot" role="button" tabindex="0"
+          aria-label="Toca al búho para escuchar el saludo">
           <svg class="mascot-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <ellipse cx="100" cy="116" rx="60" ry="64" fill="#5B8DEF" />
             <ellipse cx="100" cy="128" rx="42" ry="44" fill="#EAF2FF" />
@@ -88,14 +75,8 @@
         <h1 id="home-title" class="title-big">¡Hola! ¿Cómo te llamas?</h1>
 
         <div class="home-name-box">
-          <input
-            id="child-name-input"
-            type="text"
-            class="name-input"
-            placeholder="Escribe tu nombre aquí..."
-            maxlength="24"
-            autocomplete="off"
-          />
+          <input id="child-name-input" type="text" class="name-input" placeholder="Escribe tu nombre aquí..."
+            maxlength="24" autocomplete="off" />
           <button id="btn-save-name" class="btn-step btn-step-green">Listo</button>
         </div>
 
@@ -104,11 +85,7 @@
           <p id="home-mic-status" class="home-mic-status">
             O toca el micrófono y <strong>di tu nombre</strong>
           </p>
-          <button
-            id="btn-home-mic"
-            class="btn-mic-small"
-            aria-label="Tocar el micrófono y decir tu nombre"
-          >
+          <button id="btn-home-mic" class="btn-mic-small" aria-label="Tocar el micrófono y decir tu nombre">
             🎤
           </button>
         </div>
@@ -235,8 +212,10 @@
             <p class="panel-note">Guarda o carga el progreso en un archivo sin usar cuentas ni contraseñas</p>
           </div>
           <div class="panel-btns">
-            <button id="btn-download-progress" class="btn-step btn-step-blue" type="button">⬇️ Descargar progreso</button>
-            <button id="btn-upload-progress-panel" class="btn-step btn-step-gray" type="button">⬆️ Subir progreso</button>
+            <button id="btn-download-progress" class="btn-step btn-step-blue" type="button">⬇️ Descargar
+              progreso</button>
+            <button id="btn-upload-progress-panel" class="btn-step btn-step-gray" type="button">⬆️ Subir
+              progreso</button>
             <button id="btn-reset-progress" class="btn-reset">Reiniciar datos</button>
             <button id="btn-close-progress" class="btn-step btn-step-green">Volver</button>
           </div>
@@ -262,14 +241,8 @@
       <h3 id="gate-title" class="modal-title">Acceso para Padres</h3>
       <p class="modal-desc">Resuelve esta operación para continuar:</p>
       <div id="gate-question" class="gate-question">¿Cuánto es 3 × 4?</div>
-      <input
-        id="gate-answer"
-        type="number"
-        inputmode="numeric"
-        class="gate-input"
-        placeholder="Respuesta"
-        autocomplete="off"
-      />
+      <input id="gate-answer" type="number" inputmode="numeric" class="gate-input" placeholder="Respuesta"
+        autocomplete="off" />
       <p id="gate-error" class="gate-error hidden">Respuesta incorrecta. Intenta de nuevo.</p>
       <div class="modal-actions">
         <button id="btn-gate-cancel" class="btn-step btn-step-gray">Cancelar</button>
@@ -283,4 +256,5 @@
   <script defer src="ai_engine.js"></script>
   <script defer src="app.js"></script>
 </body>
+
 </html>

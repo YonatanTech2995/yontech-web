@@ -10,8 +10,8 @@
         <h1 class="titulo">YONATAN DIAZ</h1>
         <nav class="navegacion">
             <ul class="listanavegacion">
-                <li><a href="https://yonatandiaz.com">Inicio</a></li>
-                <li><a href="${base}index.html#software">Software</a></li>
+                <li><a href="${base}index.html">Inicio</a></li>
+                <li><a href="${base}Software/index.html">Software</a></li>
                 <li><a href="${base}index.html#ajedrez">Ajedrez</a></li>
                 <li><a href="${base}Leo-con-alegria/">Educación</a></li>
                 <li class="contacto"><a href="#footer-contacto">Contacto</a></li>

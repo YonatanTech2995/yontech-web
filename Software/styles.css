@@ -43,8 +43,7 @@ body {
 
 .contenedorTarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 360px));
-    justify-content: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
 }
 
@@ -157,6 +156,12 @@ body {
     line-height: 1.5;
 }
 
+@media (max-width: 1024px) {
+    .contenedorTarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
     .software-main {
         padding-top: 155px;
@@ -164,5 +169,9 @@ body {
 
     .presentacion h1 {
         font-size: 1.8rem;
+    }
+
+    .contenedorTarjetas {
+        grid-template-columns: 1fr;
     }
 }

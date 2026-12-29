@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundial de Ajedrez Blitz 2026 — Yontech Innovations</title>
+    <!-- Estilos globales del sitio y estilos propios de las entradas -->
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="../Recursos/logo.png">
+    <!-- Carga automática del menú superior y pie de página -->
+    <script defer src="../components.js" data-base="../"></script>
+</head>
+
+<body>
+
+    <main>
+        <!-- Contenedor principal con el mismo formato de las demás entradas -->
+        <article class="privacidad-contenido">
+
+            <!-- Encabezado de la entrada -->
+            <div class="privacidad-encabezado">
+                <span class="entrada-etiqueta">AJEDREZ • COBERTURA</span>
+                <h1>Campeonato Mundial de Ajedrez Blitz 2026</h1>
+                <p>Publicado el <time datetime="2026-12-29">29 de diciembre de 2026</time> — Cobertura, posiciones, pareos y resultados.</p>
+            </div>
+
+            <!-- Sección informativa del torneo -->
+            <section>
+                <h2>¿Qué es el Mundial de Blitz?</h2>
+                <p>El <strong>Campeonato Mundial de Ajedrez Blitz 2026</strong> reúne a la élite del tablero en uno de los
+                    torneos más emocionantes del calendario. En esta modalidad ultrarrápida, cada jugador dispone de
+                    apenas <strong>3 minutos</strong> para toda la partida más <strong>2 segundos de
+                    incremento</strong> por jugada, lo que garantiza partidas llenas de táctica, apuros de tiempo y
+                    remates espectaculares.</p>
+            </section>
+
+            <!-- Tarjetas de resumen rápido del torneo -->
+            <section class="torneo-resumen" aria-label="Datos clave del torneo">
+                <div class="resumen-caja">
+                    <span class="resumen-titulo">Estado</span>
+                    <strong id="torneo-estado">Cargando...</strong>
+                </div>
+                <div class="resumen-caja">
+                    <span class="resumen-titulo">Ritmo de juego</span>
+                    <strong id="torneo-ritmo">3 min + 2 seg</strong>
+                </div>
+                <div class="resumen-caja">
+                    <span class="resumen-titulo">Ronda actual</span>
+                    <strong id="torneo-ronda">—</strong>
+                </div>
+                <div class="resumen-caja">
+                    <span class="resumen-titulo">Última actualización</span>
+                    <strong id="torneo-actualizacion">—</strong>
+                </div>
+            </section>
+
+            <!-- Sección interactiva de Posiciones, Pareos y Resultados -->
+            <section class="torneo-panel">
+                <div class="panel-controles">
+                    <!-- Pestañas para cambiar entre Posiciones, Pareos y Resultados -->
+                    <div class="panel-tabs" role="tablist" aria-label="Secciones del torneo">
+                        <button type="button" class="tab-btn activo" data-tab="posiciones" role="tab" aria-selected="true">Posiciones</button>
+                        <button type="button" class="tab-btn" data-tab="pareos" role="tab" aria-selected="false">Pareos</button>
+                        <button type="button" class="tab-btn" data-tab="resultados" role="tab" aria-selected="false">Resultados</button>
+                    </div>
+
+                    <!-- Buscador por jugador y botón de recarga manual -->
+                    <div class="panel-herramientas">
+                        <input type="search" id="buscador-jugador" placeholder="Buscar jugador..." aria-label="Buscar jugador">
+                        <button type="button" id="btn-actualizar" class="btn-recargar">Actualizar</button>
+                    </div>
+                </div>
+
+                <!-- Selector de ronda (visible en Pareos y Resultados) -->
+                <div class="selector-ronda" id="contenedor-ronda" hidden>
+                    <label for="select-ronda">Ronda:</label>
+                    <select id="select-ronda"></select>
+                </div>
+
+                <!-- Vista 1: Tabla de Posiciones -->
+                <div id="vista-posiciones" class="vista-tabla">
+                    <div class="tabla-responsive">
+                        <table class="tabla-torneo">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Jugador</th>
+                                    <th>Fed</th>
+                                    <th>Elo</th>
+                                    <th>PJ</th>
+                                    <th>Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-posiciones">
+                                <tr><td colspan="6" class="texto-centro">Cargando posiciones...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Vista 2: Pareos de la ronda -->
+                <div id="vista-pareos" class="vista-tabla" hidden>
+                    <div class="tabla-responsive">
+                        <table class="tabla-torneo">
+                            <thead>
+                                <tr>
+                                    <th>Mesa</th>
+                                    <th>Blancas</th>
+                                    <th>Negras</th>
+                                    <th>Estado / Resultado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-pareos">
+                                <tr><td colspan="4" class="texto-centro">Cargando pareos...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Vista 3: Resultados de la ronda -->
+                <div id="vista-resultados" class="vista-tabla" hidden>
+                    <div class="tabla-responsive">
+                        <table class="tabla-torneo">
+                            <thead>
+                                <tr>
+                                    <th>Mesa</th>
+                                    <th>Blancas</th>
+                                    <th>Resultado</th>
+                                    <th>Negras</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-resultados">
+                                <tr><td colspan="4" class="texto-centro">Cargando resultados...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+    <script>
+        // =====================================================================
+        // CONFIGURACIÓN PRINCIPAL
+        // Cambia URL_DATOS si deseas conectar un JSON externo o una API.
+        // =====================================================================
+        const URL_DATOS = "blitz-2026-datos.json";
+        const INTERVALO_AUTO_MS = 60000; // Recarga automática cada 60 segundos
+
+        // Estado en memoria de los datos cargados
+        let datosTorneo = null;
+        let tabActiva = "posiciones";
+
+        // Referencias a elementos del DOM
+        const elEstado = document.getElementById("torneo-estado");
+        const elRitmo = document.getElementById("torneo-ritmo");
+        const elRonda = document.getElementById("torneo-ronda");
+        const elActualizacion = document.getElementById("torneo-actualizacion");
+        const buscador = document.getElementById("buscador-jugador");
+        const selectRonda = document.getElementById("select-ronda");
+        const contenedorRonda = document.getElementById("contenedor-ronda");
+        const btnActualizar = document.getElementById("btn-actualizar");
+
+        // =====================================================================
+        // 1. CARGA AUTOMÁTICA DE DATOS DESDE EL ARCHIVO JSON
+        // =====================================================================
+        async function cargarDatos() {
+            try {
+                // Se añade un parámetro de tiempo para evitar caché del navegador
+                const respuesta = await fetch(`${URL_DATOS}?t=${Date.now()}`);
+                if (!respuesta.ok) throw new Error("No se pudieron cargar los datos");
+                datosTorneo = await respuesta.json();
+
+                actualizarResumen();
+                llenarSelectorRondas();
+                renderizarVistaActual();
+            } catch (error) {
+                console.error("Error al cargar datos del torneo:", error);
+                elEstado.textContent = "Error al cargar datos";
+            }
+        }
+
+        // Actualiza las 4 tarjetas superiores con la información general
+        function actualizarResumen() {
+            elEstado.textContent = datosTorneo.estado || "En curso";
+            elRitmo.textContent = datosTorneo.ritmoJuego || "3 min + 2 seg";
+            elRonda.textContent = `Ronda ${datosTorneo.rondaActual || 1}`;
+            elActualizacion.textContent = datosTorneo.ultimaActualizacion || "—";
+        }
+
+        // Llena el <select> con las rondas disponibles en el JSON
+        function llenarSelectorRondas() {
+            const rondas = datosTorneo.rondas || [];
+            const valorPrevio = selectRonda.value;
+            selectRonda.innerHTML = "";
+
+            rondas.forEach((r) => {
+                const opcion = document.createElement("option");
+                opcion.value = r.numero;
+                opcion.textContent = `Ronda ${r.numero} (${r.estado})`;
+                selectRonda.appendChild(opcion);
+            });
+
+            if (valorPrevio && rondas.some((r) => String(r.numero) === valorPrevio)) {
+                selectRonda.value = valorPrevio;
+            }
+        }
+
+        // =====================================================================
+        // 2. RENDERIZADO DE POSICIONES, PAREOS Y RESULTADOS
+        // =====================================================================
+        function renderizarVistaActual() {
+            if (!datosTorneo) return;
+            const filtro = buscador.value.trim().toLowerCase();
+
+            if (tabActiva === "posiciones") {
+                renderizarPosiciones(filtro);
+            } else if (tabActiva === "pareos") {
+                renderizarPareos(filtro);
+            } else if (tabActiva === "resultados") {
+                renderizarResultados(filtro);
+            }
+        }
+
+        // Dibuja la tabla de posiciones ordenada por puntos
+        function renderizarPosiciones(filtro) {
+            const tbody = document.getElementById("tbody-posiciones");
+            const lista = (datosTorneo.posiciones || []).filter((j) =>
+                j.jugador.toLowerCase().includes(filtro) ||
+                j.federacion.toLowerCase().includes(filtro)
+            );
+
+            if (lista.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="texto-centro">No se encontraron jugadores.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = lista.map((j) => `
+                <tr>
+                    <td><strong>${j.pos}</strong></td>
+                    <td><span class="titulo-fide">${j.titulo}</span> ${j.jugador}</td>
+                    <td>${j.federacion}</td>
+                    <td>${j.elo}</td>
+                    <td>${j.jugadas}</td>
+                    <td><strong>${Number(j.puntos).toFixed(1)}</strong></td>
+                </tr>
+            `).join("");
+        }
+
+        // Obtiene los pareos de la ronda seleccionada aplicando el filtro de búsqueda
+        function obtenerPareosFiltrados(filtro) {
+            const numRonda = Number(selectRonda.value || datosTorneo.rondaActual || 1);
+            const ronda = (datosTorneo.rondas || []).find((r) => r.numero === numRonda);
+            if (!ronda) return [];
+
+            return (ronda.pareos || []).filter((p) =>
+                p.blancas.toLowerCase().includes(filtro) ||
+                p.negras.toLowerCase().includes(filtro)
+            );
+        }
+
+        // Dibuja la tabla de pareos
+        function renderizarPareos(filtro) {
+            const tbody = document.getElementById("tbody-pareos");
+            const pareos = obtenerPareosFiltrados(filtro);
+
+            if (pareos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="texto-centro">No hay pareos para mostrar.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = pareos.map((p) => `
+                <tr>
+                    <td>${p.mesa}</td>
+                    <td>${p.blancas} <span class="elo-suave">(${p.eloBlancas})</span></td>
+                    <td>${p.negras} <span class="elo-suave">(${p.eloNegras})</span></td>
+                    <td><span class="badge-resultado">${p.resultado}</span></td>
+                </tr>
+            `).join("");
+        }
+
+        // Dibuja la tabla de resultados
+        function renderizarResultados(filtro) {
+            const tbody = document.getElementById("tbody-resultados");
+            const pareos = obtenerPareosFiltrados(filtro);
+
+            if (pareos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="texto-centro">No hay resultados para mostrar.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = pareos.map((p) => `
+                <tr>
+                    <td>${p.mesa}</td>
+                    <td>${p.blancas}</td>
+                    <td><span class="badge-resultado">${p.resultado}</span></td>
+                    <td>${p.negras}</td>
+                </tr>
+            `).join("");
+        }
+
+        // =====================================================================
+        // 3. EVENTOS DE PESTAÑAS, BUSCADOR Y ACTUALIZACIÓN
+        // =====================================================================
+        document.querySelectorAll(".tab-btn").forEach((boton) => {
+            boton.addEventListener("click", () => {
+                // Cambia la pestaña activa visualmente
+                document.querySelectorAll(".tab-btn").forEach((b) => {
+                    b.classList.remove("activo");
+                    b.setAttribute("aria-selected", "false");
+                });
+                boton.classList.add("activo");
+                boton.setAttribute("aria-selected", "true");
+
+                tabActiva = boton.dataset.tab;
+
+                // Muestra solo la vista correspondiente
+                document.getElementById("vista-posiciones").hidden = tabActiva !== "posiciones";
+                document.getElementById("vista-pareos").hidden = tabActiva !== "pareos";
+                document.getElementById("vista-resultados").hidden = tabActiva !== "resultados";
+
+                // El selector de ronda solo se necesita en Pareos y Resultados
+                contenedorRonda.hidden = tabActiva === "posiciones";
+
+                renderizarVistaActual();
+            });
+        });
+
+        buscador.addEventListener("input", renderizarVistaActual);
+        selectRonda.addEventListener("change", renderizarVistaActual);
+        btnActualizar.addEventListener("click", cargarDatos);
+
+        // Carga inicial y actualización automática periódica
+        cargarDatos();
+        setInterval(cargarDatos, INTERVALO_AUTO_MS);
+    </script>
+
+</body>
+
+</html>

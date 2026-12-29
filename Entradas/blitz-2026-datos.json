@@ -1,0 +1,27 @@
+{
+  "torneo": "Campeonato Mundial de Ajedrez Blitz FIDE 2026",
+  "estado": "En cobertura — 29 y 30 de diciembre",
+  "ultimaActualizacion": "2026-12-28 21:15",
+  "rondaActual": 1,
+  "ritmoJuego": "3 min + 2 seg por jugada",
+  "sede": "Doha / Sede oficial FIDE",
+  "posiciones": [
+    { "pos": 1, "jugador": "Magnus Carlsen", "titulo": "GM", "federacion": "NOR", "elo": 2885, "puntos": 0.0, "jugadas": 0 },
+    { "pos": 2, "jugador": "Hikaru Nakamura", "titulo": "GM", "federacion": "USA", "elo": 2860, "puntos": 0.0, "jugadas": 0 },
+    { "pos": 3, "jugador": "Alireza Firouzja", "titulo": "GM", "federacion": "FRA", "elo": 2845, "puntos": 0.0, "jugadas": 0 },
+    { "pos": 4, "jugador": "Ian Nepomniachtchi", "titulo": "GM", "federacion": "FIDE", "elo": 2810, "puntos": 0.0, "jugadas": 0 },
+    { "pos": 5, "jugador": "Fabiano Caruana", "titulo": "GM", "federacion": "USA", "elo": 2795, "puntos": 0.0, "jugadas": 0 },
+    { "pos": 6, "jugador": "Daniil Dubov", "titulo": "GM", "federacion": "FIDE", "elo": 2785, "puntos": 0.0, "jugadas": 0 }
+  ],
+  "rondas": [
+    {
+      "numero": 1,
+      "estado": "Programada — 29 dic",
+      "pareos": [
+        { "mesa": 1, "blancas": "Magnus Carlsen", "eloBlancas": 2885, "negras": "Daniil Dubov", "eloNegras": 2785, "resultado": "Por jugar" },
+        { "mesa": 2, "blancas": "Hikaru Nakamura", "eloBlancas": 2860, "negras": "Fabiano Caruana", "eloNegras": 2795, "resultado": "Por jugar" },
+        { "mesa": 3, "blancas": "Alireza Firouzja", "eloBlancas": 2845, "negras": "Ian Nepomniachtchi", "eloNegras": 2810, "resultado": "Por jugar" }
+      ]
+    }
+  ]
+}

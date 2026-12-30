@@ -21,6 +21,14 @@ main h1 {
     padding: 0 20px;
 }
 
+.contenido img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+    margin: 20px 0;
+}
+
 .contenido h2 {
     color: #333;
     font-size: 1.9rem;

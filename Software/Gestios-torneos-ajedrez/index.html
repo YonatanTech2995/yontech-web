@@ -4,77 +4,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de torneo de ajedrez</title>
+    <title>BracketChess — Gestión de Torneos de Ajedrez</title>
     <link rel="stylesheet" href="../../global.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="imagen/png" href="../../Recursos/logo.png">
+    <link rel="icon" type="image/png" href="../../Recursos/logo_bracketchess.png">
     <script defer src="../../components.js" data-base="../../"></script>
 </head>
 
 <body>
     <main>
-        <h1>
-            GESTIÓN DE TORNEO DE AJEDREZ
-        </h1>
+        <div class="encabezado-software">
+            <img src="../../Recursos/logo_bracketchess.png" alt="Logo BracketChess" class="logo-software">
+            <h1>BRACKETCHESS</h1>
+            <p class="subtitulo">Gestión de Torneos de Ajedrez · Versión 1.3.0 · Gratuito para Windows</p>
+        </div>
+
         <div class="contenido">
             <section>
                 <h2>Lleva la organización de tus torneos de ajedrez a un nivel profesional</h2>
                 <p>
-                    Organizar un torneo de ajedrez ya sea un campeonato oficial de club, una liga escolar o un evento
-                    relámpago entre amigos requiere precisión, transparencia y agilidad. Nuestro <strong>Gestor de
-                        Torneos
-                        de
-                        Ajedrez</strong> un software para sistemas operativos windows diseñado para eliminar el trabajo
-                    manual, reducir los márgenes de error y
-                    ofrecer tanto a organizadores como a jugadores una experiencia fluida de principio a fin.
-                    Desde el momento en que abres las inscripciones hasta la entrega de premios, centralizas cada
-                    detalle en
-                    un solo lugar, permitiéndote enfocarte en la dirección del evento y en el disfrute del juego.
+                    Organizar un torneo de ajedrez —ya sea un campeonato de club, una liga universitaria, un evento escolar o una competencia relámpago entre amigos— requiere precisión, transparencia y agilidad. <strong>BracketChess</strong> (anteriormente <em>Sistema de Gestión de Torneos de Ajedrez</em>) es una aplicación de escritorio gratuita para <strong>Windows</strong> desarrollada por <strong>Yontech Innovation</strong> en <strong>C# / WPF</strong> con <strong>Realm Database</strong>, diseñada para eliminar el trabajo manual y centralizar cada etapa del torneo en un solo lugar.
                 </p>
             </section>
-            <img src="../../Recursos/torneo_ajedrez_1.png">
+
+            <img src="../../Recursos/torneo_ajedrez_1.png" alt="Panel principal de BracketChess mostrando la lista de torneos registrados y creación de un nuevo torneo">
+
             <section>
-                <h2>¿Qué puedes hacer con nuestro software?</h2>
-                <p>Gestión integral de participantes e inscripciones: Registra jugadores de forma rápida y organizada,
-                    adminístralos por categorías o niveles de ELO, controla la asistencia ronda por ronda y mantén un
-                    historial actualizado de cada competidor.
+                <h2>¿Qué puedes hacer con BracketChess?</h2>
+                <div class="grid-funciones">
+                    <article class="tarjeta-funcion">
+                        <h3>👥 Gestión de Jugadores</h3>
+                        <p>Registra nombre, apellido, matrícula o código e institución/facultad. Cada competidor inicia con Elo configurable (<strong>1200</strong> por defecto) y cuenta con estadísticas e historial de partidas con evolución de Elo y Elo del rival.</p>
+                    </article>
 
-                    Emparejamientos automáticos y justos: Olvídate de las hojas de cálculo y los cruces manuales. Genera
-                    rondas en cuestión de segundos bajo criterios equilibrados, garantizando una distribución justa de
-                    colores (blancas y negras) y evitando enfrentamientos repetidos.
+                    <article class="tarjeta-funcion">
+                        <h3>🏆 Torneos y Controles de Tiempo</h3>
+                        <p>Crea torneos con registro automático de fecha y hora, categorías <strong>A, B y C</strong>, y controles oficiales: <strong>Bala, Blitz, Rápido, Clásico y Personalizado</strong>. Incluye inscripción dinámica de jugadores (incluso a mitad de torneo).</p>
+                    </article>
 
-                    Sistemas de desempate precisos: Al finalizar cada jornada o el torneo completo, el sistema calcula
-                    automáticamente las clasificaciones y desempates sin demoras, asegurando resultados claros,
-                    confiables y
-                    transparentes.
+                    <article class="tarjeta-funcion">
+                        <h3>♟️ 6 Sistemas de Competencia</h3>
+                        <p>Soporte para <strong>Suizo FIDE</strong> (alternancia de colores, prevención de revanchas y Byes automáticos), <strong>Round-Robin</strong> (algoritmo circular de Berger), <strong>Eliminación directa</strong>, <strong>Match</strong> (máx. 2 jugadores), <strong>Scheveningen</strong> y <strong>Arena</strong>, con cálculo automático de rondas en Round-Robin y Eliminación directa.</p>
+                    </article>
+
+                    <article class="tarjeta-funcion">
+                        <h3>📊 Resultados, Cuadro Cruzado y Desempates</h3>
+                        <p>Registra resultados en tiempo real (<code>1 - 0</code>, <code>½ - ½</code>, <code>0 - 1</code> o incomparecencia) con guardado inmediato, cuadro cruzado de resultados, recálculo automático de <strong>Buchholz</strong> y <strong>Sonneborn-Berger</strong>, y podio con colores Oro, Plata y Bronce.</p>
+                    </article>
+
+                    <article class="tarjeta-funcion">
+                        <h3>📈 Cálculo de Elo FIDE</h3>
+                        <p>Implementación basada en las fórmulas oficiales de la FIDE con <strong>Factor K</strong> y límites de categorías configurables desde el panel de Configuración Global, guardando registros históricos inmutables al finalizar cada torneo.</p>
+                    </article>
+
+                    <article class="tarjeta-funcion">
+                        <h3>💾 Base de Datos Portable (.realm)</h3>
+                        <p>Todos los datos se guardan en el archivo local <code>torneo_ajedrez.realm</code>. Incluye botones para <strong>Exportar</strong> e <strong>Importar</strong> en 1 clic, acceso directo para <strong>Abrir Carpeta</strong> y respaldos de seguridad automáticos para migrar tus torneos entre computadoras.</p>
+                    </article>
+                </div>
+            </section>
+
+            <img src="../../Recursos/torneo_ajedrez_2.png" alt="Panel de gestión de torneo e inscripción de participantes en BracketChess">
+
+            <section>
+                <h2>Instalación rápida y sin dependencias</h2>
+                <p>
+                    El instalador de <strong>BracketChess v1.3.0</strong> está compilado en modo <strong>autocontenido (Windows 64 bits)</strong>: no necesitas instalar .NET ni contar con privilegios de administrador. Crea accesos directos en el Escritorio, el Menú Inicio y la carpeta de base de datos, y se instala directamente en tu perfil de usuario.
                 </p>
-            </section>
-            <img src="../../Recursos/torneo_ajedrez_2.png">
-
-            <section>
-                <h2>Diseñado para todo tipo de organizadores</h2>
-                <p>Ya seas un árbitro experimentado, el director de un club, un profesor buscando fomentar el ajedrez en
-                    su
-                    institución o un entusiasta organizando su primera competencia, nuestra herramienta se adapta a tus
-                    necesidades y escala contigo sin importar el tamaño del torneo.
-
-                    Simplifica la logística, ahorra horas de trabajo y ofrece a tu comunidad ajedrecística una
-                    experiencia
-                    de torneo inolvidable.
-
-                    ¿Te gustaría que le agreguemos el nombre de tu plataforma o que adaptemos el tono (por ejemplo, más
-                    técnico para árbitros, más juvenil o enfocado en ventas/suscripciones)? Escríbenos en la sección de
-                    contactos al final de esta página.</p>
+                <div class="notas-version">
+                    <p><strong>Detalles del instalador:</strong></p>
+                    <ul>
+                        <li><strong>Archivo:</strong> <code>Instalador_TorneosAjedrez.exe</code> (~92,3 MB)</li>
+                        <li><strong>Versión:</strong> v1.3.0 (renombrado a BracketChess con nuevo logo e ícono oficial)</li>
+                        <li><strong>Plataforma:</strong> Windows 64 bits (C# / WPF / Realm Database)</li>
+                        <li><strong>Licencia:</strong> Uso gratuito — propiedad de Yontech Innovation (prohibida su venta)</li>
+                    </ul>
+                </div>
             </section>
 
-            <div class="btn">
-                <a
+            <div class="descarga-box">
+                <h2>Descarga BracketChess gratis</h2>
+                <p>¿Tienes sugerencias, encontraste algún error o necesitas soporte? Escríbenos desde los enlaces de contacto al final de esta página.</p>
+                <a class="btn"
                     href="https://github.com/YonatanTech2995/Descargas-software/releases/download/V1.3.0/Instalador_TorneosAjedrez.exe">DESCARGAR
-                    V1.3.0</a>
+                    BRACKETCHESS V1.3.0</a>
             </div>
-
         </div>
-
     </main>
 </body>
 

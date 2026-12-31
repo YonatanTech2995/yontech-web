@@ -4,15 +4,47 @@
     box-sizing: border-box;
 }
 
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #111111;
+    background-color: #f8fafc;
+}
+
 main {
     padding: 130px 20px 40px;
     min-height: 60vh;
+}
+
+.encabezado-software {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 24px;
+}
+
+.logo-software {
+    width: 190px;
+    height: auto;
+    display: block;
+    margin: 0 auto 14px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 main h1 {
     color: #111111;
     text-align: center;
     font-size: 2.8rem;
+    letter-spacing: 0.04em;
+}
+
+.subtitulo {
+    margin-top: 8px;
+    color: #059669;
+    font-weight: 600;
+    font-size: 1.05rem;
 }
 
 .contenido {
@@ -21,47 +53,124 @@ main h1 {
     padding: 0 20px;
 }
 
-.contenido img {
+.contenido>img {
     width: 100%;
     height: auto;
     border-radius: 10px;
-    border: 1px solid #f0f0f0;
-    margin: 20px 0;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    margin: 24px 0;
+    display: block;
 }
 
 .contenido h2 {
-    color: #333;
-    font-size: 1.9rem;
-    margin-top: 18px;
+    color: #111111;
+    font-size: 1.75rem;
+    margin-top: 22px;
     text-align: left;
 }
 
 .contenido p {
-    margin: 20px 0;
-    line-height: 1.6;
+    margin: 14px 0;
+    line-height: 1.65;
     font-size: 1rem;
+    color: #334155;
+}
+
+.contenido code {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+}
+
+.grid-funciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0 10px;
+}
+
+.tarjeta-funcion {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #059669;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta-funcion h3 {
+    color: #111111;
+    font-size: 1.08rem;
+    margin-bottom: 6px;
+}
+
+.tarjeta-funcion p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #475569;
+}
+
+.notas-version {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 16px;
+}
+
+.notas-version p {
+    margin: 0 0 8px;
+    color: #111111;
+}
+
+.notas-version ul {
+    padding-left: 20px;
+    color: #334155;
+    line-height: 1.75;
+    font-size: 0.95rem;
+}
+
+.descarga-box {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-top: 32px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.descarga-box h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.descarga-box p {
+    max-width: 640px;
+    margin: 10px auto 20px;
 }
 
 .btn {
-    margin-top: auto;
     display: inline-block;
     text-align: center;
     text-decoration: none;
     background-color: #111111;
     color: #ffffff;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.95rem;
-    padding: 12px 18px;
+    letter-spacing: 0.03em;
+    padding: 14px 26px;
     border-radius: 10px;
-    transition: background-color 0.2s ease;
-}
-
-.btn a {
-    color: #ffffff;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn:hover {
-    background-color: gray;
+    background-color: #059669;
+    transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {
@@ -69,7 +178,15 @@ main h1 {
         padding-top: 160px;
     }
 
+    .logo-software {
+        width: 150px;
+    }
+
     main h1 {
         font-size: 2rem;
+    }
+
+    .grid-funciones {
+        grid-template-columns: 1fr;
     }
 }

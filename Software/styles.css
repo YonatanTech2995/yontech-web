@@ -96,6 +96,12 @@ body {
     border: 1px solid #f0f0f0;
 }
 
+.tarjeta img.logo-card {
+    object-fit: contain;
+    background-color: #ffffff;
+    padding: 12px;
+}
+
 .detallestarjeta {
     display: flex;
     flex-wrap: wrap;
